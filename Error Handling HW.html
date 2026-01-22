@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Try-Catch Example | Kabir's Magical Calculator</title>
+    <style>
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background: linear-gradient(135deg, #6ecbf5, #c2e9fb);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .container {
+            background-color: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            max-width: 600px;
+            width: 90%;
+            text-align: center;
+        }
+        
+        h1 {
+            color: #ff6b6b;
+            font-size: 2.2em;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #4ecdc4;
+            font-size: 1.2em;
+            margin-bottom: 25px;
+        }
+        
+        .button {
+            background: linear-gradient(to right, #ff6b6b, #ff8e53);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 10px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+        }
+        
+        .output {
+            margin-top: 25px;
+            padding: 15px;
+            border-radius: 10px;
+            min-height: 100px;
+            background-color: #f8f9fa;
+            border: 2px dashed #dee2e6;
+            text-align: left;
+            font-family: monospace;
+            overflow-y: auto;
+            max-height: 200px;
+        }
+        
+        .success {
+            color: #28a745;
+        }
+        
+        .error {
+            color: #dc3545;
+        }
+        
+        .info {
+            color: #17a2b8;
+        }
+        
+        .emoji {
+            font-size: 2em;
+            margin: 10px;
+            
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>✨ Kabir's Magical Calculator ✨</h1>
+        <p class="subtitle">Try-Catch Error Handling Demo</p>
+        
+        <div class="emoji">🧙‍♂️</div>
+        
+        <button class="button" onclick="intentionalError()">Try with Error</button>
+        <button class="button" onclick="safeOperation()">Safe Operation</button>
+        <button class="button" onclick="clearOutput()">Clear Output</button>
+        
+        <div id="result" class="output"></div>
+    </div>
+
+    <script>
+        const output = document.getElementById('result');
+        
+        function logMessage(message, type = 'info') {
+            const timestamp = new Date().toLocaleTimeString();
+            const className = type === 'error' ? 'error' : type === 'success' ? 'success' : 'info';
+            output.innerHTML += `<div class="${className}">[${timestamp}] ${message}</div>`;
+            output.scrollTop = output.scrollHeight;
+        }
+        
+        function intentionalError() {
+            logMessage('🔮 Starting magical calculation with intentional error...', 'info');
+            
+            try {
+                logMessage('📦 Preparing variables...', 'info');
+                
+                let magicNumber = 42;
+                let missingVariable; // Undefined variable
+                
+                // Intentionally causing an error
+                let result = magicNumber / missingVariable; // Division by undefined
+                
+                // This line won't execute because of the error above
+                logMessage(`✅ Magic result: ${result}`, 'success');
+                
+            } catch (error) {
+                logMessage(`🚨 Error caught! Message: ${error.message}`, 'error');
+                logMessage('🔄 Recovering from error gracefully...', 'info');
+                
+                // Recovery logic
+                let fixedValue = 2;
+                let recoveryResult = magicNumber / fixedValue;
+                logMessage(`✨ Recovery result: ${recoveryResult}`, 'success');
+            }
+        }
+        
+        function safeOperation() {
+            logMessage('🛡️ Starting safe operation...', 'info');
+            
+            try {
+                let num1 = 10;
+                let num2 = 5;
+                let result = num1 * num2;
+                
+                logMessage(`✅ Safe calculation successful: ${num1} × ${num2} = ${result}`, 'success');
+                
+            } catch (error) {
+                logMessage(`🚨 Unexpected error: ${error.message}`, 'error');
+            }
+        }
+        
+        function clearOutput() {
+            output.innerHTML = '';
+            logMessage('🧹 Output cleared!', 'info');
+        }
+        
+        // Initial welcome message
+        window.onload = function() {
+            logMessage('🎉 Welcome to Kabir\'s Try-Catch Demo!', 'success');
+            logMessage('👉 Click buttons to see try-catch in action!', 'info');
+        };
+    </script>
+</body>
+</html>
